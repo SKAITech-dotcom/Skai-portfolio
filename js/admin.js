@@ -1788,7 +1788,8 @@ async function loadSiteSettings() {
       setInputValue('setting-brand-name', brandName);
       setInputValue('setting-brand-tagline', brand.tagline);
       setInputValue('setting-brand-logo_alt', brand.logo_alt);
-      setTextContent('admin-brand-name', brandName);
+      const adminBrandName = document.getElementById('admin-brand-name');
+      if (adminBrandName) adminBrandName.textContent = brandName;
       renderBrandPreview('brand-logo-preview', brand.logo_url, 'Current logo', 'logo');
       renderBrandPreview('brand-favicon-preview', brand.favicon_url, 'Current favicon', 'favicon');
     }

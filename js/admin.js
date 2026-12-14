@@ -1,5 +1,5 @@
 // ============================================
-// SkaiTechgh Portfolio — Admin Dashboard JS
+// SkaiNova Portfolio — Admin Dashboard JS
 // ============================================
 // Complete CRUD management for team, projects,
 // services, inquiries, and site settings.
@@ -1781,9 +1781,14 @@ async function loadSiteSettings() {
     // Brand settings
     if (settings.brand) {
       const brand = settings.brand;
-      setInputValue('setting-brand-name', brand.brand_name);
+      const legacyBrandNames = ['SkaiTech Solutions', 'SkaiTechgh'];
+      const brandName = legacyBrandNames.includes(brand.brand_name)
+        ? 'SkaiNova'
+        : (brand.brand_name || 'SkaiNova');
+      setInputValue('setting-brand-name', brandName);
       setInputValue('setting-brand-tagline', brand.tagline);
       setInputValue('setting-brand-logo_alt', brand.logo_alt);
+      setTextContent('admin-brand-name', brandName);
       renderBrandPreview('brand-logo-preview', brand.logo_url, 'Current logo', 'logo');
       renderBrandPreview('brand-favicon-preview', brand.favicon_url, 'Current favicon', 'favicon');
     }

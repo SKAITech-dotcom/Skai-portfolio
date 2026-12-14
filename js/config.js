@@ -1,5 +1,5 @@
 // ============================================
-// SkaiTechgh Portfolio — Supabase Configuration
+// SkaiNova Portfolio — Supabase Configuration
 // ============================================
 // Replace these with your actual Supabase project credentials
 // Find them at: https://app.supabase.com → Project Settings → API

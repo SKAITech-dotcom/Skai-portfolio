@@ -1,5 +1,5 @@
 // ============================================================
-// SkaiTechgh Portfolio — Public Site JavaScript
+// SkaiNova Portfolio — Public Site JavaScript
 // ============================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -331,7 +331,7 @@ async function loadBrandContent() {
     const brand = await fetchSiteSetting('brand');
     if (!brand) return;
 
-    const brandName = brand.brand_name || 'SkaiTech Solutions';
+    const brandName = brand.brand_name || 'SkaiNova';
     const brandNameEl = document.getElementById('site-brand-name');
     const footerBrandNameEl = document.getElementById('footer-brand-name');
     if (brandNameEl) brandNameEl.textContent = brandName;
@@ -383,7 +383,7 @@ async function loadAboutContent() {
     if (!about) return;
     const title = document.getElementById('about-title');
     const description = document.getElementById('about-description');
-    if (title) title.textContent = about.title || 'About SkaiTech Solutions';
+    if (title) title.textContent = about.title || 'About SkaiNova';
     if (description) description.textContent = about.description || '';
   } catch (err) {
     console.warn('Could not load about content:', err);
@@ -692,7 +692,7 @@ function renderProjects(projects) {
 
 function renderProjectsFallback() {
   var fallbackProjects = [
-    { title: 'SkaiTechgh', short_description: 'Automated digital services, mobile data, airtime, utility payments & agent store ecosystem.', category: 'flagship', tech_stack: ['React', 'Node.js', 'PostgreSQL'], is_flagship: true },
+    { title: 'SkaiNova', short_description: 'Automated digital services, mobile data, airtime, utility payments & agent store ecosystem.', category: 'flagship', tech_stack: ['React', 'Node.js', 'PostgreSQL'], is_flagship: true },
     { title: 'SkaiSchool', short_description: 'Comprehensive school management and educational technology platform.', category: 'flagship', tech_stack: ['Next.js', 'TypeScript', 'Supabase'], is_flagship: true }
   ];
   allProjects = fallbackProjects;
@@ -842,9 +842,9 @@ function renderTestimonials(testimonials) {
 
 function renderTestimonialsFallback() {
   var defaults = [
-    { client_name: 'Kwame Asante', client_role: 'CEO', client_company: 'TechVentures GH', content: 'SkaiTechgh delivered an exceptional e-commerce platform for our business. Their attention to detail and technical expertise is unmatched.', rating: 5 },
+    { client_name: 'Kwame Asante', client_role: 'CEO', client_company: 'TechVentures GH', content: 'SkaiNova delivered an exceptional e-commerce platform for our business. Their attention to detail and technical expertise is unmatched.', rating: 5 },
     { client_name: 'Ama Boateng', client_role: 'Head of Digital', client_company: 'EduFirst Academy', content: 'SkaiSchool transformed how we manage our school operations. The platform is intuitive and our staff adopted it immediately.', rating: 5 },
-    { client_name: 'Daniel Mensah', client_role: 'Founder', client_company: 'QuickPay Solutions', content: 'The mobile app SkaiTechgh built for us exceeded all expectations. Fast delivery, clean code, and outstanding support.', rating: 5 }
+    { client_name: 'Daniel Mensah', client_role: 'Founder', client_company: 'QuickPay Solutions', content: 'The mobile app SkaiNova built for us exceeded all expectations. Fast delivery, clean code, and outstanding support.', rating: 5 }
   ];
   renderTestimonials(defaults);
 }

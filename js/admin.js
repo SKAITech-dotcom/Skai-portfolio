@@ -1841,7 +1841,7 @@ async function loadSiteSettings() {
     }
   } catch (err) {
     console.error('Failed to load site settings:', err);
-    showToast('Failed to load site settings.', 'error');
+    showToast('Failed to load site settings: ' + (err.message || 'Unknown error'), 'error', 8000);
   }
 }
 

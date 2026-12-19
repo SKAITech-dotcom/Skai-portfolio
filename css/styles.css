@@ -384,6 +384,15 @@ body {
   object-position: center;
 }
 
+/* Keep older cached render markup from reintroducing fixed-height cropping. */
+.team-card img,
+#media-gallery-container img,
+#media-gallery-container video {
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
 .team-photo-placeholder {
   min-height: 16rem;
 }

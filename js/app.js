@@ -409,8 +409,8 @@ async function loadPublicMedia() {
       if (!url) return '';
       const isVideo = asset.media_type === 'video' || /\.(mp4|webm|ogg|mov)(?:[?#]|$)/i.test(url);
       const mediaHTML = isVideo
-        ? '<video src="' + escapeHTML(url) + '" controls preload="metadata" class="w-full h-64 object-cover" aria-label="' + escapeHTML(asset.alt_text || asset.name) + '"></video>'
-        : '<img src="' + escapeHTML(url) + '" alt="' + escapeHTML(asset.alt_text || asset.name) + '" class="w-full h-64 object-cover" loading="lazy">';
+        ? '<video src="' + escapeHTML(url) + '" controls preload="metadata" class="media-library-video" aria-label="' + escapeHTML(asset.alt_text || asset.name) + '"></video>'
+        : '<img src="' + escapeHTML(url) + '" alt="' + escapeHTML(asset.alt_text || asset.name) + '" class="media-library-image" loading="lazy">';
       return '<article class="glass-card overflow-hidden reveal delay-' + (((index % 3) + 1) * 100) + '">' +
         mediaHTML +
         '<div class="p-5"><h3 class="font-semibold text-white">' + escapeHTML(asset.name) + '</h3>' +
@@ -744,8 +744,8 @@ function renderTeamMembers(members) {
       : null;
 
     var avatarHTML = photoUrl
-      ? '<img src="' + escapeHTML(photoUrl) + '" alt="' + escapeHTML(member.full_name) + '" class="w-full h-64 object-cover" loading="lazy">'
-      : '<div class="w-full h-64 bg-gradient-to-br from-primary-600/20 to-accent-500/20 flex items-center justify-center">' +
+      ? '<img src="' + escapeHTML(photoUrl) + '" alt="' + escapeHTML(member.full_name) + '" class="team-profile-image" loading="lazy">'
+      : '<div class="team-photo-placeholder w-full bg-gradient-to-br from-primary-600/20 to-accent-500/20 flex items-center justify-center">' +
           '<span class="text-5xl font-bold text-white/20">' + getInitials(member.full_name) + '</span>' +
         '</div>';
 
@@ -763,7 +763,7 @@ function renderTeamMembers(members) {
     var bioHTML = member.bio ? '<p class="text-slate-400 text-xs line-clamp-2">' + escapeHTML(member.bio) + '</p>' : '';
 
     return '<div class="team-card glass-card overflow-hidden reveal delay-' + (((index % 4) + 1) * 100) + '">' +
-      '<div class="relative overflow-hidden">' +
+      '<div class="team-photo-frame relative overflow-hidden">' +
         avatarHTML +
         '<div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>' +
         '<div class="social-links absolute bottom-4 left-0 right-0 flex justify-center gap-2">' + socialHTML + '</div>' +

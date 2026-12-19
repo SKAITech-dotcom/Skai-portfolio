@@ -488,7 +488,7 @@ async function loadTeamMembers() {
         <tr>
           <td>
             ${photoUrl
-              ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(member.full_name)}" class="w-10 h-10 rounded-full object-cover border border-primary-500/20">`
+              ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(member.full_name)}" class="profile-table-preview rounded-full bg-slate-900/60 border border-primary-500/20">`
               : `<div class="w-10 h-10 rounded-full bg-primary-500/20 flex items-center justify-center text-primary-300 text-sm font-bold">${escapeHtml((member.full_name || '?').charAt(0).toUpperCase())}</div>`
             }
           </td>
@@ -566,7 +566,7 @@ async function openTeamModal(memberId) {
         <label class="form-label">Photo</label>
         <div class="file-upload-area" id="team-photo-upload" onclick="document.getElementById('team-photo-input').click()">
           ${photoUrl
-            ? `<img src="${escapeHtml(photoUrl)}" id="team-photo-preview" alt="Current photo" class="mx-auto">
+            ? `<img src="${escapeHtml(photoUrl)}" id="team-photo-preview" alt="Current photo" class="mx-auto profile-upload-preview">
                <button type="button" class="btn-sm btn-delete mt-2" onclick="event.stopPropagation(); removeTeamPhoto()"><i class="fas fa-trash"></i> Remove</button>`
             : `<div id="team-photo-preview-placeholder"><i class="fas fa-cloud-upload-alt text-2xl mb-2 block"></i><p class="text-sm">Click or drag & drop to upload photo</p><p class="text-xs text-slate-500 mt-1">PNG, JPG up to 5MB</p></div>`
           }
@@ -642,7 +642,7 @@ function previewTeamPhoto(input) {
     const reader = new FileReader();
     reader.onload = (e) => {
       const area = document.getElementById('team-photo-upload');
-      area.innerHTML = `<img src="${e.target.result}" id="team-photo-preview" alt="Preview" class="mx-auto max-h-32 rounded-lg">
+      area.innerHTML = `<img src="${e.target.result}" id="team-photo-preview" alt="Preview" class="mx-auto profile-upload-preview">
         <p class="text-xs text-slate-400 mt-2">Click to change</p>`;
     };
     reader.readAsDataURL(input.files[0]);
@@ -1229,8 +1229,8 @@ async function loadMediaAssets() {
     tbody.innerHTML = media.map(asset => `
       <tr>
         <td>${asset.media_type === 'video'
-          ? `<video src="${escapeHtml(asset.file_url)}" class="w-16 h-12 rounded-lg object-cover border border-primary-500/20" muted></video>`
-          : `<img src="${escapeHtml(asset.file_url)}" alt="${escapeHtml(asset.alt_text || asset.name)}" class="w-16 h-12 rounded-lg object-cover border border-primary-500/20">`
+          ? `<video src="${escapeHtml(asset.file_url)}" class="media-table-preview rounded-lg border border-primary-500/20" muted></video>`
+          : `<img src="${escapeHtml(asset.file_url)}" alt="${escapeHtml(asset.alt_text || asset.name)}" class="media-table-preview rounded-lg bg-slate-900/60 border border-primary-500/20">`
         }</td>
         <td class="font-medium text-white">${escapeHtml(asset.name)}</td>
         <td class="text-slate-400">${escapeHtml(asset.alt_text || '—')}</td>

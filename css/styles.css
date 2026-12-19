@@ -1,5 +1,5 @@
 /* ============================================================
-   SkaiTechgh Portfolio — Custom Styles
+SkaiNova Portfolio — Custom Styles
    Complements Tailwind CSS with custom utilities & animations
    ============================================================ */
 
@@ -362,6 +362,63 @@ body {
 .team-card:hover .social-links {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Profile and media images keep their original proportions. Fixed-height
+   object-cover boxes crop faces and bodies, especially on portrait uploads. */
+.team-photo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.team-profile-image,
+.media-library-image,
+.media-library-video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.team-photo-placeholder {
+  min-height: 16rem;
+}
+
+.profile-upload-preview {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(32rem, 60vh);
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.profile-table-preview,
+.media-table-preview {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 64px;
+  max-height: 48px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.profile-table-preview {
+  max-width: 40px;
+  max-height: 40px;
+}
+
+.media-library-image,
+.media-library-video {
+  background: rgba(15, 23, 42, 0.35);
 }
 
 /* ============================================================
